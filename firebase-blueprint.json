@@ -1,0 +1,35 @@
+{
+  "entities": {
+    "SharedCalendar": {
+      "title": "SharedCalendar",
+      "description": "A shared shift calendar configuration containing shift anchor date, personal notes, and list of holidays.",
+      "type": "object",
+      "properties": {
+        "anchorDateStr": {
+          "type": "string",
+          "description": "The selected start/anchor date for the shift calculations"
+        },
+        "notes": {
+          "type": "array",
+          "description": "An array of custom text notes for specific calendar days"
+        },
+        "holidays": {
+          "type": "array",
+          "description": "An array of dates that are marked as custom/Chilean holidays"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The timestamp when the shared configuration was created in the cloud"
+        }
+      },
+      "required": ["anchorDateStr", "notes", "holidays", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/shared_calendars/{calendarId}": {
+      "schema": "SharedCalendar",
+      "description": "Collection of shared shift calendar configurations accessible by anyone via their unique calendarId."
+    }
+  }
+}

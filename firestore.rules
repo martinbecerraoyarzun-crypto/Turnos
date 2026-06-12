@@ -1,0 +1,31 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Safety Net: Default deny catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Helper to validate document ID format and prevent resource poisoning
+    function isValidId(id) {
+      return id is string && id.size() <= 64 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    // Validation Blueprint for SharedCalendar
+    function isValidSharedCalendar(data) {
+      return data.keys().hasAll(['anchorDateStr', 'notes', 'holidays', 'createdAt'])
+        && data.keys().size() == 4
+        && data.anchorDateStr is string
+        && data.anchorDateStr.size() <= 20
+        && data.notes is list
+        && data.notes.size() <= 1000
+        && data.holidays is list
+        && data.holidays.size() <= 200;
+    }
+
+    match /shared_calendars/{calendarId} {
+      allow get: if isValidId(calendarId);
+      allow create: if isValidId(calendarId) && isValidSharedCalendar(request.resource.data);
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Guardia Central 132",
+  "description": "Calendario y planificador de turnos rotativos para Centralistas de Bomberos de Chile (Central 132).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
